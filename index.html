@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>【測試版】星果科技 | 線上回收估價系統</title>
-    <meta property="og:title" content="【測試版】星果科技 | 線上回收估價系統">
-    <meta property="og:description" content="本頁面為系統功能測試版，頁面金額不準確且不作為正式報價依據。">
+    <title>星果科技 | 線上回收估價系統</title>
+    <meta property="og:title" content="星果科技 | 線上回收估價系統">
+    <meta property="og:description" content="高價現金收購 iPhone、iPad、Mac、Apple Watch 與原廠配件，30秒線上即時估價，支援面交與寄送。">
     <meta property="og:image" content="./logo.jpg">
     <link rel="icon" href="./logo.jpg" type="image/jpeg">
     <link rel="shortcut icon" href="./logo.jpg" type="image/jpeg">
@@ -78,29 +78,29 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased min-h-screen flex flex-col transition-colors duration-300 overflow-hidden">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased min-h-screen flex flex-col transition-colors duration-300">
 
-    <!-- 測試版開啟網頁強制聲明大視窗（需點擊了解後才能使用） -->
-    <div id="test-disclaimer-modal" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/85 backdrop-blur-md p-4">
-        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-amber-400/80 dark:border-amber-500/70 text-center space-y-4">
-            <div class="w-16 h-16 rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-500 mx-auto flex items-center justify-center text-3xl shadow-inner">
-                <i class="fa-solid fa-triangle-exclamation"></i>
+    <!-- 測試版 / 正式版 / 維護模式 公告大彈窗（可由後台分別自訂文字、顏色、圖示與開關） -->
+    <div id="site-mode-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/85 backdrop-blur-md p-4">
+        <div id="site-mode-modal-card" class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-amber-400/80 dark:border-amber-500/70 text-center space-y-4">
+            <div id="site-mode-modal-icon-wrap" class="w-16 h-16 rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-500 mx-auto flex items-center justify-center text-3xl shadow-inner">
+                <i id="site-mode-modal-icon" class="fa-solid fa-triangle-exclamation"></i>
             </div>
             <div>
-                <span class="inline-block px-3 py-1 rounded-full bg-amber-500 text-slate-950 text-xs font-black tracking-wide mb-2">
+                <span id="site-mode-modal-badge" class="inline-block px-3 py-1 rounded-full bg-amber-500 text-slate-950 text-xs font-black tracking-wide mb-2">
                     系統測試版聲明
                 </span>
-                <h2 class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white leading-snug">
-                    此為測試版頁面<br>報價金額不準確！
+                <h2 id="site-mode-modal-title" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white leading-snug whitespace-pre-line">
+                    此為測試版頁面&#10;報價金額不準確！
                 </h2>
             </div>
-            <div class="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 rounded-2xl p-4 text-left text-xs sm:text-sm font-bold text-rose-700 dark:text-rose-200 space-y-2 leading-relaxed">
-                <div><i class="fa-solid fa-circle-xmark mr-1.5 text-rose-500"></i>本網站目前僅供「新功能測試與內部預覽」使用。</div>
-                <div><i class="fa-solid fa-circle-xmark mr-1.5 text-rose-500"></i>頁面內顯示的所有金額、加減價與備註<strong>皆非正式行情</strong>，<strong>不能當作實際回收報價依據</strong>。</div>
-                <div><i class="fa-solid fa-circle-check mr-1.5 text-emerald-500"></i>如需查詢最新正式收購價，請聯繫官方 LINE 客服人員。</div>
+            <div id="site-mode-modal-body" class="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 rounded-2xl p-4 text-left text-xs sm:text-sm font-bold text-rose-700 dark:text-rose-200 leading-relaxed whitespace-pre-line">
+                • 本網站目前僅供「新功能測試與內部預覽」使用。
+                • 頁面內顯示的所有金額、加減價與備註皆非正式行情，不能當作實際回收報價依據。
+                • 如需查詢最新正式收購價，請聯繫官方 LINE 客服人員。
             </div>
-            <button type="button" onclick="acceptTestDisclaimer()" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm sm:text-base shadow-lg transition transform active:scale-[0.98]">
-                <i class="fa-solid fa-check mr-1.5"></i>我已了解，進入測試版體驗
+            <button type="button" onclick="acceptSiteModeModal()" id="site-mode-modal-btn" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm sm:text-base shadow-lg transition transform active:scale-[0.98]">
+                我已了解，進入網站
             </button>
         </div>
     </div>
@@ -116,7 +116,7 @@
                     </div>
                     <span class="font-black text-sm sm:text-lg tracking-tight text-slate-900 dark:text-white pointer-events-none flex items-center gap-1.5">
                         星果科技<span class="hidden sm:inline bg-gradient-to-r from-sky-500 to-blue-600 bg-clip-text text-transparent">回收估價</span>
-                        <span class="px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-black leading-none">測試版</span>
+                        <span id="nav-test-badge" class="hidden px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-black leading-none">測試版</span>
                     </span>
                     <span id="logo-hold-bar" class="absolute bottom-0 left-0 h-1 w-0 bg-gradient-to-r from-sky-400 to-emerald-500 pointer-events-none"></span>
                 </a>
@@ -127,19 +127,19 @@
                         <a href="#calculator" class="px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-bold bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-sm whitespace-nowrap transition">
                             <span class="hidden sm:inline">線上</span>估價
                         </a>
-                        <button onclick="openModal('process-modal')" class="px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 whitespace-nowrap transition">
+                        <button type="button" onclick="openModal('process-modal')" class="px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 whitespace-nowrap transition">
                             <span class="hidden sm:inline">回收</span>流程
                         </button>
-                        <button onclick="openModal('faq-modal')" class="px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 whitespace-nowrap transition">
+                        <button type="button" onclick="openModal('faq-modal')" class="px-2 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 whitespace-nowrap transition">
                             <span class="hidden sm:inline">常見問題</span><span class="sm:hidden">FAQ</span>
                         </button>
                     </div>
 
-                    <button onclick="toggleTheme()" id="theme-toggle-btn" title="切換深色／淺色模式" class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-amber-400 hover:text-primary dark:hover:text-amber-300 flex items-center justify-center transition-all duration-300 active:scale-90 shadow-sm shrink-0">
+                    <button type="button" onclick="toggleTheme()" id="theme-toggle-btn" title="切換深色／淺色模式" class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-amber-400 hover:text-primary dark:hover:text-amber-300 flex items-center justify-center transition-all duration-300 active:scale-90 shadow-sm shrink-0">
                         <i id="theme-icon" class="fa-solid fa-moon text-xs sm:text-sm transition-transform duration-500"></i>
                     </button>
 
-                    <button onclick="forceReloadPage()" id="reload-btn" title="重新整理最新報價" class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 flex items-center justify-center transition-all duration-200 active:scale-90 shadow-sm shrink-0">
+                    <button type="button" onclick="forceReloadPage()" id="reload-btn" title="重新整理最新報價" class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 flex items-center justify-center transition-all duration-200 active:scale-90 shadow-sm shrink-0">
                         <i id="reload-icon" class="fa-solid fa-arrows-rotate text-xs sm:text-sm"></i>
                     </button>
                 </div>
@@ -147,9 +147,9 @@
         </div>
     </nav>
 
-    <!-- 測試版常駐提醒細條 -->
-    <div class="bg-amber-400 text-slate-950 text-[11px] sm:text-xs font-black text-center py-1.5 px-3">
-        <i class="fa-solid fa-flask mr-1"></i> 目前瀏覽的是「測試版」，頁面報價金額僅供測試參考，不作為正式回收報價依據。
+    <!-- 測試版 / 維護模式 常駐提醒細條（可由後台開關與修改文字） -->
+    <div id="site-mode-banner" class="hidden bg-amber-400 text-slate-950 text-[11px] sm:text-xs font-black text-center py-1.5 px-3">
+        <i class="fa-solid fa-flask mr-1"></i> <span id="site-mode-banner-text">目前瀏覽的是「測試版」，頁面報價金額僅供測試參考，不作為正式回收報價依據。</span>
     </div>
 
     <!-- 4 頁動態質感輪播橫幅 -->
@@ -158,10 +158,10 @@
         <div class="absolute -bottom-24 -right-24 w-80 h-80 rounded-full bg-sky-300/20 blur-3xl pointer-events-none"></div>
 
         <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-6 min-h-[240px] sm:min-h-[270px] flex flex-col items-center justify-center text-center">
-            <button onclick="prevSlide()" class="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 items-center justify-center transition">
+            <button type="button" onclick="prevSlide()" class="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 items-center justify-center transition">
                 <i class="fa-solid fa-chevron-left"></i>
             </button>
-            <button onclick="nextSlide()" class="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 items-center justify-center transition">
+            <button type="button" onclick="nextSlide()" class="hidden md:flex absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 items-center justify-center transition">
                 <i class="fa-solid fa-chevron-right"></i>
             </button>
 
@@ -231,10 +231,10 @@
         </div>
 
         <div class="relative flex justify-center items-center gap-2 pb-5">
-            <button onclick="goToSlide(0)" class="carousel-dot h-2 rounded-full bg-white transition-all duration-300 w-7"></button>
-            <button onclick="goToSlide(1)" class="carousel-dot h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all duration-300 w-2"></button>
-            <button onclick="goToSlide(2)" class="carousel-dot h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all duration-300 w-2"></button>
-            <button onclick="goToSlide(3)" class="carousel-dot h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all duration-300 w-2"></button>
+            <button type="button" onclick="goToSlide(0)" class="carousel-dot h-2 rounded-full bg-white transition-all duration-300 w-7"></button>
+            <button type="button" onclick="goToSlide(1)" class="carousel-dot h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all duration-300 w-2"></button>
+            <button type="button" onclick="goToSlide(2)" class="carousel-dot h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all duration-300 w-2"></button>
+            <button type="button" onclick="goToSlide(3)" class="carousel-dot h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all duration-300 w-2"></button>
         </div>
     </section>
 
@@ -250,8 +250,8 @@
                 </svg>
                 <span>報價更新日期：<strong id="price-date-display" class="text-slate-700 dark:text-slate-200">115/12/26</strong></span>
             </div>
-            <div class="text-xs font-bold text-amber-600 dark:text-amber-400">
-                ※ 測試版金額不準確，僅供操作體驗與功能預覽
+            <div id="mode-calc-note" class="text-xs text-slate-500 dark:text-slate-400">
+                ※ 預估價格僅供參考，實際金額依實機檢測為準
             </div>
         </div>
 
@@ -347,18 +347,18 @@
 
             <div class="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-24 space-y-4">
                 <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-lg border border-slate-200/80 dark:border-slate-800 overflow-hidden">
-                    <div class="h-1.5 bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500"></div>
+                    <div class="h-1.5 bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-500"></div>
                     <div class="p-5 sm:p-6">
                         <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100 dark:border-slate-800">
                             <h3 class="text-lg font-black text-slate-900 dark:text-white">估價明細</h3>
-                            <span class="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-black">測試版</span>
+                            <span id="summary-mode-chip" class="px-2.5 py-1 rounded-full bg-sky-50 dark:bg-sky-900/40 text-primary text-xs font-bold">即時試算</span>
                         </div>
 
                         <div id="summary-empty" class="py-10 text-center text-slate-400 dark:text-slate-500">
                             <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-2xl">
                                 <i class="fa-solid fa-mobile-screen"></i>
                             </div>
-                            <p class="text-sm font-medium leading-relaxed">請於左側選擇您的裝置型號與機況，<br>系統將即時計算測試用預估金額。</p>
+                            <p class="text-sm font-medium leading-relaxed">請於左側選擇您的裝置型號與機況，<br>系統將即時計算預估收購價格。</p>
                         </div>
 
                         <!-- 選到鎖定／反灰機況時的可愛提醒狀態 -->
@@ -386,20 +386,20 @@
                             <div id="summary-details" class="space-y-2 text-xs text-slate-600 dark:text-slate-300 border-b border-slate-100 dark:border-slate-800 pb-4"></div>
 
                             <div class="text-center py-2">
-                                <div class="text-xs font-bold text-amber-600 dark:text-amber-400 mb-1">測試版試算金額（非正式報價）</div>
+                                <div id="summary-price-label" class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">預估最高現金收購價</div>
                                 <div class="text-4xl font-black text-primary tracking-tight">
                                     <span class="text-xl mr-0.5">$</span><span id="summary-price">0</span>
                                 </div>
                                 <div id="promo-badge" class="hidden mt-2 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 text-xs font-bold">
                                     <i class="fa-solid fa-fire"></i> 已含限時加碼 <span id="promo-amount">+$0</span>
                                 </div>
-                                <p class="mt-3 px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 text-[11px] font-bold text-amber-800 dark:text-amber-200 leading-relaxed text-left">
-                                    ※ 本頁面為測試版，金額不準確且不能作為正式報價依據；實際報價請以正式版與官方客服回覆為準。
+                                <p id="summary-disclaimer" class="mt-3 px-3 py-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-800/60 text-[11px] font-bold text-amber-800 dark:text-amber-200 leading-relaxed text-left">
+                                    ※ 以上報價不含「功能異常、受潮、非原廠零件、帳號鎖」等情形，實際收購金額依現場檢測結果為準。
                                 </p>
                             </div>
 
                             <div class="space-y-2.5 pt-2">
-                                <button onclick="copySummaryOnly(this)" class="w-full py-3 rounded-xl bg-primary hover:bg-sky-500 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                                <button type="button" onclick="copySummaryOnly(this)" class="w-full py-3 rounded-xl bg-primary hover:bg-sky-500 text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
                                     <i class="fa-regular fa-copy"></i> 複製估價明細傳給客服
                                 </button>
                                 <a href="http://lin.ee/9ikyFKx" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white shadow-md transition flex flex-col items-center justify-center gap-0.5">
@@ -414,10 +414,13 @@
         </div>
     </main>
 
-    <!-- 頁尾 Footer -->
+    <!-- 頁尾 Footer（含可由後台設定顏色、正式/測試/維護標記與版本號） -->
     <footer class="mt-auto border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-            <div class="font-bold">© 2026 星果科技（測試版）. All rights reserved.</div>
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 font-bold">
+                <span>© 2026 星果科技. All rights reserved.</span>
+                <span id="footer-version-badge" class="hidden inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-black leading-tight"></span>
+            </div>
             <div class="flex flex-wrap items-center justify-center gap-4">
                 <button type="button" onclick="openModal('process-modal')" class="hover:text-primary transition font-bold cursor-pointer">回收流程</button>
                 <button type="button" onclick="openModal('faq-modal')" class="hover:text-primary transition font-bold cursor-pointer">常見問題</button>
@@ -431,7 +434,7 @@
         <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700">
             <div class="flex items-center justify-between mb-5">
                 <h3 class="text-xl font-black text-slate-900 dark:text-white">簡單 4 步驟，快速回收</h3>
-                <button onclick="closeModal('process-modal')" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500">
+                <button type="button" onclick="closeModal('process-modal')" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -473,7 +476,7 @@
         <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 max-h-[85vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-5">
                 <h3 class="text-xl font-black text-slate-900 dark:text-white">常見問題</h3>
-                <button onclick="closeModal('faq-modal')" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500">
+                <button type="button" onclick="closeModal('faq-modal')" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -515,7 +518,7 @@
         <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 max-h-[85vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-5">
                 <h3 class="text-xl font-black text-slate-900 dark:text-white">隱私權政策</h3>
-                <button onclick="closeModal('privacy-modal')" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500">
+                <button type="button" onclick="closeModal('privacy-modal')" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -641,29 +644,30 @@
         </div>
     </div>
 
-    <!-- 後台編輯器 -->
+    <!-- ✨ 直觀雙欄分頁式後台編輯器 -->
     <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-1.5 sm:p-4">
         <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-6xl w-full h-[92vh] max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <!-- Header：模式快速切換按鈕 + 獨立「系統設定」按鈕 -->
             <div class="px-4 py-3 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2 shrink-0">
                 <div class="flex items-center gap-2.5">
                     <div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shadow"><i class="fa-solid fa-sliders"></i></div>
                     <div>
-                        <h3 class="font-black text-sm sm:text-base leading-tight">星果科技｜報價單後台（測試版）</h3>
-                        <p class="text-[11px] text-slate-400">點選左側型號 → 切換分頁直接修改，最後匯出 data.json</p>
+                        <h3 class="font-black text-sm sm:text-base leading-tight">星果科技｜報價單後台</h3>
+                        <p class="text-[11px] text-slate-400">點選左側型號 → 切換分頁直接修改；系統設定與匯出請點右側「系統設定」</p>
                     </div>
                 </div>
-                <div class="flex flex-wrap items-center gap-1.5">
-                    <label class="cursor-pointer bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-file-import"></i><span class="hidden sm:inline">匯入</span> data.json
-                        <input type="file" accept=".json" onchange="importJsonFile(event)" class="hidden">
-                    </label>
-                    <button type="button" onclick="downloadDataJson()" class="bg-primary hover:bg-sky-400 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow">
-                        <i class="fa-solid fa-file-export"></i><span class="hidden sm:inline">匯出</span> data.json
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="admin-header-mode-btn" onclick="toggleSiteModeQuick()" title="點擊快速切換 正式版 / 測試版 / 維護模式" class="text-xs font-black px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow bg-emerald-500 hover:bg-emerald-400 text-slate-950">
+                        <i class="fa-solid fa-circle-check"></i><span>目前開啟：正式版</span>
+                    </button>
+                    <button type="button" onclick="switchAdminTab('system')" data-admin-tab="system" title="網站模式、彈窗說詞、頁尾版本、data.json 與 PIN 密碼設定" class="admin-tab text-xs font-black px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-shield-halved"></i><span>系統設定</span>
                     </button>
                 </div>
             </div>
 
-            <div class="px-4 py-2.5 bg-slate-50 dark:bg-slate-800/90 border-b border-slate-200 dark:border-slate-700 flex flex-wrap items-center gap-2 justify-between shrink-0">
+            <!-- 頂部廠牌與搜尋控制列（進入系統設定時自動隱藏） -->
+            <div id="admin-brand-toolbar" class="px-4 py-2.5 bg-slate-50 dark:bg-slate-800/90 border-b border-slate-200 dark:border-slate-700 flex flex-wrap items-center gap-2 justify-between shrink-0">
                 <div class="flex flex-wrap items-center gap-2">
                     <select id="admin-brand-select" onchange="onAdminBrandChange()" class="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white px-3 py-1.5 text-xs font-black focus:outline-none focus:ring-2 focus:ring-primary"></select>
                     <button type="button" onclick="toggleInlineAddModel()" class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
@@ -682,14 +686,17 @@
                 </div>
             </div>
 
+            <!-- 內嵌新增型號列 -->
             <div id="inline-add-model-bar" class="hidden px-4 py-2.5 bg-emerald-50 dark:bg-emerald-950/60 border-b border-emerald-200 dark:border-emerald-800 flex flex-wrap items-center gap-2 shrink-0">
                 <input type="text" id="inline-model-name" onkeydown="if(event.key==='Enter') confirmInlineAddModel()" placeholder="輸入新型號名稱，例如 iPhone 19 Pro 或 MacBook Air M4" class="flex-1 min-w-[200px] rounded-lg border border-emerald-300 dark:border-emerald-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-bold text-slate-900 dark:text-white">
                 <button type="button" onclick="confirmInlineAddModel()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">確認新增</button>
                 <button type="button" onclick="toggleInlineAddModel(false)" class="bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold px-2.5 py-1.5 rounded-lg">取消</button>
             </div>
 
+            <!-- 主工作區：左側型號清單 + 右側分頁編輯區 -->
             <div class="flex-1 flex flex-col md:flex-row min-h-0 overflow-hidden bg-slate-100/70 dark:bg-slate-950/70">
-                <aside class="hidden md:flex md:w-64 lg:w-72 shrink-0 flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+                <!-- 左欄：型號搜尋與清單（桌面版） -->
+                <aside id="admin-sidebar-aside" class="hidden md:flex md:w-64 lg:w-72 shrink-0 flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
                     <div class="p-3 border-b border-slate-100 dark:border-slate-800">
                         <div class="relative">
                             <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
@@ -699,13 +706,16 @@
                     <div id="admin-model-sidebar-list" class="flex-1 overflow-y-auto p-2 space-y-1"></div>
                 </aside>
 
-                <div class="md:hidden p-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shrink-0">
+                <!-- 手機版：型號快速下拉選單 -->
+                <div id="admin-mobile-model-bar" class="md:hidden p-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shrink-0">
                     <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">選擇要編輯的型號</label>
                     <select id="admin-model-mobile-select" onchange="selectAdminModel(this.value)" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white px-3 py-2 text-xs font-black focus:outline-none focus:ring-2 focus:ring-primary"></select>
                 </div>
 
+                <!-- 右欄：分頁式編輯面板 -->
                 <section class="flex-1 flex flex-col min-h-0 overflow-hidden">
-                    <div class="px-4 py-2.5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                    <!-- 分頁導覽列 -->
+                    <div id="admin-subtabs-bar" class="px-4 py-2.5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
                         <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
                             <button type="button" onclick="switchAdminTab('prices')" data-admin-tab="prices" class="admin-tab active px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 whitespace-nowrap transition">
                                 <i class="fa-solid fa-dollar-sign mr-1"></i>價格與容量
@@ -723,19 +733,48 @@
                                 <i class="fa-solid fa-list-check mr-1"></i>機況加扣款
                             </button>
                             <button type="button" onclick="switchAdminTab('settings')" data-admin-tab="settings" class="admin-tab px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 whitespace-nowrap transition">
-                                <i class="fa-solid fa-gear mr-1"></i>廠牌與密碼
+                                <i class="fa-solid fa-lock mr-1"></i>廠牌鎖定
                             </button>
                         </div>
                         <div id="admin-active-model-badge" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-50 dark:bg-sky-900/40 text-primary text-[11px] font-black"></div>
                     </div>
 
+                    <!-- 系統設定專屬頂部返回列（進入系統設定時顯示，隱藏上方價格與容量分頁列） -->
+                    <div id="admin-system-header-bar" class="hidden px-4 py-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                        <div class="flex items-center gap-3">
+                            <button type="button" onclick="switchAdminTab(adminLastModelTab || 'prices')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-black transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-arrow-left"></i> 返回報價單
+                            </button>
+                            <div class="h-5 w-px bg-slate-200 dark:bg-slate-700 hidden sm:block"></div>
+                            <div>
+                                <div class="text-sm font-black text-slate-900 dark:text-white flex items-center gap-1.5">
+                                    <i class="fa-solid fa-shield-halved text-amber-500"></i> 全站系統設定
+                                </div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400">已與價格與容量編輯完全隔離，不會誤切頁面</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 overflow-x-auto">
+                            <button type="button" onclick="switchSystemSubTab('mode')" data-sys-tab="mode" class="px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition bg-primary text-white shadow-sm">
+                                <i class="fa-solid fa-toggle-on mr-1"></i>網站模式與彈窗
+                            </button>
+                            <button type="button" onclick="switchSystemSubTab('footer_pin')" data-sys-tab="footer_pin" class="px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition text-slate-600 dark:text-slate-300 hover:text-primary">
+                                <i class="fa-solid fa-tag mr-1"></i>頁尾與安全
+                            </button>
+                            <button type="button" onclick="switchSystemSubTab('data')" data-sys-tab="data" class="px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition text-slate-600 dark:text-slate-300 hover:text-primary">
+                                <i class="fa-solid fa-database mr-1"></i>資料管理
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 分頁內容捲動區 -->
                     <div id="admin-editor-canvas" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
                 </section>
             </div>
 
+            <!-- Footer -->
             <div class="px-4 py-3 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2 shrink-0">
                 <div class="text-[11px] text-slate-500 dark:text-slate-400 font-bold hidden sm:block">
-                    <i class="fa-solid fa-circle-info text-primary mr-1"></i>修改後記得點擊右側「儲存並套用」，要永久更新網站請匯出 data.json
+                    <i class="fa-solid fa-circle-info text-primary mr-1"></i>修改後記得點擊右側「儲存並套用」，要永久更新網站請到「系統設定」匯出 data.json
                 </div>
                 <div class="flex justify-end gap-2 ml-auto">
                     <button type="button" onclick="closeAdminWithoutSave()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-bold hover:opacity-90 transition">
@@ -749,7 +788,34 @@
         </div>
     </div>
 
-    <!-- 新增容量 / 規格小視窗 -->
+    <!-- 匯出 data.json 變更統計確認視窗 -->
+    <div id="export-confirm-modal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4">
+            <div class="flex items-start justify-between gap-2">
+                <div>
+                    <div class="text-[11px] font-bold text-primary">自動儲存與匯出確認</div>
+                    <h4 class="font-black text-lg text-slate-900 dark:text-white">本次修改內容統計</h4>
+                </div>
+                <button type="button" onclick="closeModal('export-confirm-modal')" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs font-bold text-slate-500 dark:text-slate-400">
+                系統已為您比對開啟後台至今的所有變更，確認無誤後將「自動儲存套用」並匯出最新的 <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-primary">data.json</code>：
+            </p>
+            <div id="export-change-summary-list" class="max-h-64 overflow-y-auto space-y-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200"></div>
+            <div class="flex gap-2 pt-1">
+                <button type="button" onclick="closeModal('export-confirm-modal')" class="flex-1 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-bold hover:opacity-90 transition">
+                    返回繼續編輯
+                </button>
+                <button type="button" onclick="confirmSaveAndExportDataJson()" class="flex-1 py-2.5 rounded-xl bg-primary hover:bg-sky-400 text-white text-xs sm:text-sm font-black shadow transition flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-file-export"></i> 確認儲存並匯出
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新增容量 / 規格小視窗（含 Mac 記憶體 RAM 欄位） -->
     <div id="add-spec-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/60 p-4">
         <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 dark:border-slate-700">
             <h4 class="font-black text-base mb-3 text-slate-900 dark:text-white">新增容量 / 規格</h4>
@@ -795,8 +861,8 @@
                 </div>
             </div>
             <div class="flex gap-2 mt-4">
-                <button onclick="closeModal('add-spec-modal')" class="flex-1 py-2 rounded-lg bg-slate-200 dark:bg-slate-700 text-xs font-bold">取消</button>
-                <button onclick="confirmAddSpec()" class="flex-1 py-2 rounded-lg bg-primary text-white text-xs font-bold">加入規格</button>
+                <button type="button" onclick="closeModal('add-spec-modal')" class="flex-1 py-2 rounded-lg bg-slate-200 dark:bg-slate-700 text-xs font-bold">取消</button>
+                <button type="button" onclick="confirmAddSpec()" class="flex-1 py-2 rounded-lg bg-primary text-white text-xs font-bold">加入規格</button>
             </div>
         </div>
     </div>
@@ -821,24 +887,136 @@
                 </div>
             </div>
             <div class="flex gap-2 mt-4">
-                <button onclick="closeModal('edit-color-modal')" class="flex-1 py-2 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold">取消</button>
-                <button onclick="confirmEditModelColor()" class="flex-1 py-2 rounded-lg bg-primary text-white text-xs font-bold">儲存修改</button>
+                <button type="button" onclick="closeModal('edit-color-modal')" class="flex-1 py-2 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold">取消</button>
+                <button type="button" onclick="confirmEditModelColor()" class="flex-1 py-2 rounded-lg bg-primary text-white text-xs font-bold">儲存修改</button>
             </div>
         </div>
     </div>
 
     <script>
-        // 關閉測試版強制聲明大視窗並解鎖頁面捲動
-        function acceptTestDisclaimer() {
-            const modal = document.getElementById('test-disclaimer-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
+        let PRICE_DATE = "115/12/26";
+
+        // 網站模式與大彈窗設定（正式版 / 測試版 / 維護模式 說詞、顏色、圖示與背景完全分開 + 頁尾 2026 版本號與顏色）
+        const DEFAULT_SITE_MODE_CONFIG = {
+            mode: "production", // "production" 正式版 | "test" 測試版 | "maintenance" 維護模式
+            footerVersionLabel: "正式版",
+            footerVersionNumber: "v1.0.0",
+            footerVersionColor: "emerald", // emerald | sky | amber | rose | violet | slate
+            showFooterVersion: true,
+            bannerText: "目前瀏覽的是「測試版」，頁面報價金額僅供測試參考，不作為正式回收報價依據。",
+            maintenanceBannerText: "目前網站正在「系統維護中」，部分功能與報價可能暫時無法使用，敬請見諒。",
+            profiles: {
+                production: {
+                    showPopup: false,
+                    badgeText: "官方公告",
+                    title: "歡迎使用星果科技\n線上回收估價系統",
+                    body: "• 本頁面顯示之金額為功能正常之最高參考收購價。\n• 實際收購金額將依實機外觀、螢幕、電池健康度與功能檢測結果為準。\n• 估價完成後歡迎複製明細聯繫官方 LINE 客服預約。",
+                    buttonText: "我知道了，開始估價",
+                    colorTheme: "sky",
+                    icon: "fa-solid fa-bullhorn"
+                },
+                test: {
+                    showPopup: true,
+                    badgeText: "系統測試版聲明",
+                    title: "此為測試版頁面\n報價金額不準確！",
+                    body: "• 本網站目前僅供「新功能測試與內部預覽」使用。\n• 頁面內顯示的所有金額、加減價與備註皆非正式行情，不能當作實際回收報價依據。\n• 如需查詢最新正式收購價，請聯繫官方 LINE 客服人員。",
+                    buttonText: "我已了解，進入測試版",
+                    colorTheme: "amber",
+                    icon: "fa-solid fa-triangle-exclamation"
+                },
+                maintenance: {
+                    showPopup: true,
+                    badgeText: "系統維護公告",
+                    title: "網站維護更新中\n暫停線上估價服務",
+                    body: "• 我們正在進行系統更新與報價資料同步作業。\n• 維護期間頁面金額可能尚未更新完成，請勿直接作為正式報價依據。\n• 如有急件估價或收購需求，請直接聯繫官方 LINE 客服人員。",
+                    buttonText: "我已了解，稍後再試",
+                    colorTheme: "rose",
+                    icon: "fa-solid fa-screwdriver-wrench"
+                }
             }
-            document.body.classList.remove('overflow-hidden');
+        };
+
+        const MODAL_THEME_STYLES = {
+            sky: {
+                backdrop: "bg-sky-950/80",
+                card: "bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-sky-400/80 dark:border-sky-500/70 text-center space-y-4",
+                iconWrap: "w-16 h-16 rounded-2xl bg-sky-100 dark:bg-sky-900/40 text-sky-500 mx-auto flex items-center justify-center text-3xl shadow-inner",
+                badge: "inline-block px-3 py-1 rounded-full bg-sky-500 text-white text-xs font-black tracking-wide mb-2",
+                body: "bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/70 rounded-2xl p-4 text-left text-xs sm:text-sm font-bold text-sky-800 dark:text-sky-200 leading-relaxed whitespace-pre-line",
+                btn: "w-full py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-black text-sm sm:text-base shadow-lg transition transform active:scale-[0.98]"
+            },
+            emerald: {
+                backdrop: "bg-emerald-950/80",
+                card: "bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-emerald-400/80 dark:border-emerald-500/70 text-center space-y-4",
+                iconWrap: "w-16 h-16 rounded-2xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-500 mx-auto flex items-center justify-center text-3xl shadow-inner",
+                badge: "inline-block px-3 py-1 rounded-full bg-emerald-500 text-slate-950 text-xs font-black tracking-wide mb-2",
+                body: "bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 rounded-2xl p-4 text-left text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-200 leading-relaxed whitespace-pre-line",
+                btn: "w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm sm:text-base shadow-lg transition transform active:scale-[0.98]"
+            },
+            amber: {
+                backdrop: "bg-slate-950/85",
+                card: "bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-amber-400/80 dark:border-amber-500/70 text-center space-y-4",
+                iconWrap: "w-16 h-16 rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-500 mx-auto flex items-center justify-center text-3xl shadow-inner",
+                badge: "inline-block px-3 py-1 rounded-full bg-amber-500 text-slate-950 text-xs font-black tracking-wide mb-2",
+                body: "bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 rounded-2xl p-4 text-left text-xs sm:text-sm font-bold text-amber-800 dark:text-amber-200 leading-relaxed whitespace-pre-line",
+                btn: "w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm sm:text-base shadow-lg transition transform active:scale-[0.98]"
+            },
+            rose: {
+                backdrop: "bg-rose-950/85",
+                card: "bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-rose-400/80 dark:border-rose-500/70 text-center space-y-4",
+                iconWrap: "w-16 h-16 rounded-2xl bg-rose-100 dark:bg-rose-900/40 text-rose-500 mx-auto flex items-center justify-center text-3xl shadow-inner",
+                badge: "inline-block px-3 py-1 rounded-full bg-rose-500 text-white text-xs font-black tracking-wide mb-2",
+                body: "bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/70 rounded-2xl p-4 text-left text-xs sm:text-sm font-bold text-rose-700 dark:text-rose-200 leading-relaxed whitespace-pre-line",
+                btn: "w-full py-3.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-black text-sm sm:text-base shadow-lg transition transform active:scale-[0.98]"
+            },
+            violet: {
+                backdrop: "bg-violet-950/85",
+                card: "bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-violet-400/80 dark:border-violet-500/70 text-center space-y-4",
+                iconWrap: "w-16 h-16 rounded-2xl bg-violet-100 dark:bg-violet-900/40 text-violet-500 mx-auto flex items-center justify-center text-3xl shadow-inner",
+                badge: "inline-block px-3 py-1 rounded-full bg-violet-500 text-white text-xs font-black tracking-wide mb-2",
+                body: "bg-violet-50 dark:bg-violet-950/40 border border-violet-200 dark:border-violet-800/70 rounded-2xl p-4 text-left text-xs sm:text-sm font-bold text-violet-800 dark:text-violet-200 leading-relaxed whitespace-pre-line",
+                btn: "w-full py-3.5 rounded-xl bg-violet-500 hover:bg-violet-400 text-white font-black text-sm sm:text-base shadow-lg transition transform active:scale-[0.98]"
+            },
+            slate: {
+                backdrop: "bg-slate-950/90",
+                card: "bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-2 border-slate-400/80 dark:border-slate-600 text-center space-y-4",
+                iconWrap: "w-16 h-16 rounded-2xl bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 mx-auto flex items-center justify-center text-3xl shadow-inner",
+                badge: "inline-block px-3 py-1 rounded-full bg-slate-700 text-white text-xs font-black tracking-wide mb-2",
+                body: "bg-slate-100 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 rounded-2xl p-4 text-left text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line",
+                btn: "w-full py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-black text-sm sm:text-base shadow-lg transition transform active:scale-[0.98]"
+            }
+        };
+
+        let SITE_MODE_CONFIG = JSON.parse(JSON.stringify(DEFAULT_SITE_MODE_CONFIG));
+
+        function normalizeSiteModeConfig(raw) {
+            const base = JSON.parse(JSON.stringify(DEFAULT_SITE_MODE_CONFIG));
+            if (!raw || typeof raw !== 'object') return base;
+            const merged = {
+                ...base,
+                ...raw,
+                profiles: {
+                    production: { ...base.profiles.production, ...(raw.profiles?.production || {}) },
+                    test: { ...base.profiles.test, ...(raw.profiles?.test || {}) },
+                    maintenance: { ...base.profiles.maintenance, ...(raw.profiles?.maintenance || {}) }
+                }
+            };
+            if (!raw.profiles) {
+                if (typeof raw.showPopup === 'boolean') merged.profiles.test.showPopup = raw.showPopup;
+                if (raw.badgeText) merged.profiles.test.badgeText = raw.badgeText;
+                if (raw.title) merged.profiles.test.title = raw.title;
+                if (raw.body) merged.profiles.test.body = raw.body;
+                if (raw.buttonText) merged.profiles.test.buttonText = raw.buttonText;
+            }
+            return merged;
         }
 
-        let PRICE_DATE = "115/12/26";
+        function getActiveModeProfile() {
+            SITE_MODE_CONFIG = normalizeSiteModeConfig(SITE_MODE_CONFIG);
+            if (SITE_MODE_CONFIG.mode === 'test') return SITE_MODE_CONFIG.profiles.test;
+            if (SITE_MODE_CONFIG.mode === 'maintenance') return SITE_MODE_CONFIG.profiles.maintenance;
+            return SITE_MODE_CONFIG.profiles.production;
+        }
 
         const NOTE_COLOR_CLASSES = {
             rose: "bg-rose-50 dark:bg-rose-900/40 text-rose-600 dark:text-rose-300 border-rose-200 dark:border-rose-800/70",
@@ -1011,14 +1189,211 @@
 
         let adminBackupSnapshot = null;
         let adminPromoBackupSnapshot = null;
+        let adminSiteModeBackup = null;
         let adminDateBackup = "";
         let adminSelectedModel = "";
         let adminActiveTab = "prices";
+        let adminLastModelTab = "prices";
+        let adminSystemSubTab = "mode";
         let currentSpecTargetModel = "";
         let currentEditColorTarget = { brand: "", model: "", index: -1 };
         let dragSrcInfo = null;
         const ADMIN_PIN_STORAGE_KEY = 'star_admin_pin_v1';
         const DEFAULT_ADMIN_PIN = '2026';
+
+        // 套用正式版／測試版／維護模式 UI 狀態與頁尾版本標籤
+        function applySiteModeUI(openPopupIfEnabled = false) {
+            SITE_MODE_CONFIG = normalizeSiteModeConfig(SITE_MODE_CONFIG);
+            const mode = SITE_MODE_CONFIG.mode;
+            const isTest = mode === 'test';
+            const isMaint = mode === 'maintenance';
+            const activeProfile = getActiveModeProfile();
+
+            // 網頁標題
+            if (isMaint) document.title = '【維護中】星果科技 | 線上回收估價系統';
+            else if (isTest) document.title = '【測試版】星果科技 | 線上回收估價系統';
+            else document.title = '星果科技 | 線上回收估價系統';
+
+            // 導覽列狀態標籤
+            const navBadge = document.getElementById('nav-test-badge');
+            if (navBadge) {
+                if (isMaint) {
+                    navBadge.className = 'px-1.5 py-0.5 rounded bg-rose-500 text-white text-[10px] font-black leading-none';
+                    navBadge.textContent = '維護中';
+                } else if (isTest) {
+                    navBadge.className = 'px-1.5 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-black leading-none';
+                    navBadge.textContent = '測試版';
+                } else {
+                    navBadge.className = 'hidden';
+                }
+            }
+
+            // 頂部常駐細條
+            const banner = document.getElementById('site-mode-banner');
+            const bannerText = document.getElementById('site-mode-banner-text');
+            if (banner && bannerText) {
+                if (isMaint) {
+                    banner.className = 'bg-rose-600 text-white text-[11px] sm:text-xs font-black text-center py-1.5 px-3';
+                    bannerText.textContent = SITE_MODE_CONFIG.maintenanceBannerText || '目前網站正在維護更新中。';
+                } else if (isTest) {
+                    banner.className = 'bg-amber-400 text-slate-950 text-[11px] sm:text-xs font-black text-center py-1.5 px-3';
+                    bannerText.textContent = SITE_MODE_CONFIG.bannerText || '';
+                } else {
+                    banner.className = 'hidden';
+                }
+            }
+
+            // 估價區小字提醒
+            const calcNote = document.getElementById('mode-calc-note');
+            if (calcNote) {
+                if (isMaint) {
+                    calcNote.className = 'text-xs font-bold text-rose-600 dark:text-rose-400';
+                    calcNote.textContent = '※ 網站維護中，報價可能暫時未同步完成';
+                } else if (isTest) {
+                    calcNote.className = 'text-xs font-bold text-amber-600 dark:text-amber-400';
+                    calcNote.textContent = '※ 測試版金額不準確，僅供操作體驗與功能預覽';
+                } else {
+                    calcNote.className = 'text-xs text-slate-500 dark:text-slate-400';
+                    calcNote.textContent = '※ 預估價格僅供參考，實際金額依實機檢測為準';
+                }
+            }
+
+            // 右側明細卡片標籤與價格說明
+            const chip = document.getElementById('summary-mode-chip');
+            if (chip) {
+                if (isMaint) {
+                    chip.className = 'px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-xs font-black';
+                    chip.textContent = '維護模式';
+                } else if (isTest) {
+                    chip.className = 'px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-xs font-black';
+                    chip.textContent = '測試版';
+                } else {
+                    chip.className = 'px-2.5 py-1 rounded-full bg-sky-50 dark:bg-sky-900/40 text-primary text-xs font-bold';
+                    chip.textContent = '即時試算';
+                }
+            }
+
+            const priceLabel = document.getElementById('summary-price-label');
+            if (priceLabel) {
+                if (isMaint) {
+                    priceLabel.className = 'text-xs font-bold text-rose-600 dark:text-rose-400 mb-1';
+                    priceLabel.textContent = '維護期間試算金額（僅供參考）';
+                } else if (isTest) {
+                    priceLabel.className = 'text-xs font-bold text-amber-600 dark:text-amber-400 mb-1';
+                    priceLabel.textContent = '測試版試算金額（非正式報價）';
+                } else {
+                    priceLabel.className = 'text-xs font-bold text-slate-500 dark:text-slate-400 mb-1';
+                    priceLabel.textContent = '預估最高現金收購價';
+                }
+            }
+
+            const disclaimer = document.getElementById('summary-disclaimer');
+            if (disclaimer) {
+                if (isMaint) {
+                    disclaimer.textContent = '※ 本網站目前為維護模式，報價可能正在更新中；如有急件估價請聯繫官方 LINE 客服人員。';
+                } else if (isTest) {
+                    disclaimer.textContent = '※ 本頁面為測試版，金額不準確且不能作為正式報價依據；實際報價請以正式版與官方客服回覆為準。';
+                } else {
+                    disclaimer.textContent = '※ 以上報價不含「功能異常、受潮、非原廠零件、帳號鎖」等情形，實際收購金額依現場檢測結果為準。';
+                }
+            }
+
+            // 同步頁尾 2026 旁的版本號與顏色
+            const fvBadge = document.getElementById('footer-version-badge');
+            if (fvBadge) {
+                const label = (SITE_MODE_CONFIG.footerVersionLabel || '').trim();
+                const ver = (SITE_MODE_CONFIG.footerVersionNumber || '').trim();
+                const fullText = [label, ver].filter(Boolean).join(' ');
+                const colKey = SITE_MODE_CONFIG.footerVersionColor || (isMaint ? 'rose' : (isTest ? 'amber' : 'emerald'));
+                const colCls = NOTE_COLOR_CLASSES[colKey] || NOTE_COLOR_CLASSES.emerald;
+                if (SITE_MODE_CONFIG.showFooterVersion && fullText) {
+                    fvBadge.textContent = fullText;
+                    fvBadge.className = `inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-black leading-tight ${colCls}`;
+                } else {
+                    fvBadge.className = 'hidden';
+                }
+            }
+
+            // 同步大彈窗樣式、背景、圖案與內容
+            const themeKey = activeProfile.colorTheme || (isMaint ? 'rose' : (isTest ? 'amber' : 'sky'));
+            const themeStyle = MODAL_THEME_STYLES[themeKey] || MODAL_THEME_STYLES.sky;
+            const modalOverlay = document.getElementById('site-mode-modal');
+            const modalCard = document.getElementById('site-mode-modal-card');
+            const modalIconWrap = document.getElementById('site-mode-modal-icon-wrap');
+            const modalIcon = document.getElementById('site-mode-modal-icon');
+            const modalBadge = document.getElementById('site-mode-modal-badge');
+            const modalTitle = document.getElementById('site-mode-modal-title');
+            const modalBody = document.getElementById('site-mode-modal-body');
+            const modalBtn = document.getElementById('site-mode-modal-btn');
+
+            if (modalOverlay) {
+                const isHidden = modalOverlay.classList.contains('hidden');
+                modalOverlay.className = `fixed inset-0 z-[100] ${isHidden ? 'hidden' : 'flex'} items-center justify-center ${themeStyle.backdrop} backdrop-blur-md p-4`;
+            }
+            if (modalCard) modalCard.className = themeStyle.card;
+            if (modalIconWrap) modalIconWrap.className = themeStyle.iconWrap;
+            if (modalIcon) modalIcon.className = activeProfile.icon || (isMaint ? 'fa-solid fa-screwdriver-wrench' : (isTest ? 'fa-solid fa-triangle-exclamation' : 'fa-solid fa-bullhorn'));
+            if (modalBadge) {
+                modalBadge.className = themeStyle.badge;
+                modalBadge.textContent = activeProfile.badgeText || '系統公告';
+            }
+            if (modalTitle) modalTitle.textContent = activeProfile.title || '';
+            if (modalBody) {
+                modalBody.className = themeStyle.body;
+                modalBody.textContent = activeProfile.body || '';
+            }
+            if (modalBtn) {
+                modalBtn.className = themeStyle.btn;
+                modalBtn.textContent = activeProfile.buttonText || '我已了解，進入網站';
+            }
+
+            if (openPopupIfEnabled && activeProfile.showPopup) {
+                showSiteModeModal();
+            }
+            updateAdminHeaderModeBtn();
+        }
+
+        function updateAdminHeaderModeBtn() {
+            const btn = document.getElementById('admin-header-mode-btn');
+            if (!btn) return;
+            const mode = SITE_MODE_CONFIG.mode;
+            if (mode === 'maintenance') {
+                btn.className = 'text-xs font-black px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow bg-rose-500 hover:bg-rose-400 text-white';
+                btn.innerHTML = '<i class="fa-solid fa-screwdriver-wrench"></i><span>目前開啟：維護模式</span>';
+            } else if (mode === 'test') {
+                btn.className = 'text-xs font-black px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow bg-amber-400 hover:bg-amber-300 text-slate-950';
+                btn.innerHTML = '<i class="fa-solid fa-flask"></i><span>目前開啟：測試版</span>';
+            } else {
+                btn.className = 'text-xs font-black px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 shadow bg-emerald-500 hover:bg-emerald-400 text-slate-950';
+                btn.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>目前開啟：正式版</span>';
+            }
+        }
+
+        function toggleSiteModeQuick() {
+            SITE_MODE_CONFIG = normalizeSiteModeConfig(SITE_MODE_CONFIG);
+            const order = ['production', 'test', 'maintenance'];
+            const idx = order.indexOf(SITE_MODE_CONFIG.mode);
+            SITE_MODE_CONFIG.mode = order[(idx + 1) % order.length];
+            applySiteModeUI(false);
+            if (adminActiveTab === 'system') renderAdminCanvas();
+        }
+
+        function showSiteModeModal() {
+            const modal = document.getElementById('site-mode-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function acceptSiteModeModal() {
+            const modal = document.getElementById('site-mode-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+            document.body.classList.remove('overflow-hidden');
+        }
 
         function getAdminPin() {
             try {
@@ -1188,6 +1563,9 @@
                 if (data && data.LIMITED_TIME_PROMO_CONFIG) {
                     LIMITED_TIME_PROMO_CONFIG.enabled = !!data.LIMITED_TIME_PROMO_CONFIG.enabled;
                     LIMITED_TIME_PROMO_CONFIG.bonuses = data.LIMITED_TIME_PROMO_CONFIG.bonuses || {};
+                }
+                if (data && data.SITE_MODE_CONFIG) {
+                    SITE_MODE_CONFIG = normalizeSiteModeConfig(data.SITE_MODE_CONFIG);
                 }
                 const el = document.getElementById('price-date-display');
                 if (el) el.textContent = PRICE_DATE;
@@ -1523,11 +1901,16 @@
         }
 
         function buildSummaryText() {
+            const isTest = SITE_MODE_CONFIG.mode === 'test';
+            const isMaint = SITE_MODE_CONFIG.mode === 'maintenance';
             const isAccessory = ACCESSORY_BRANDS.includes(state.brand);
             const isLocked = state.activationStatus === 'unopened' || state.activationStatus === 'opened_inactive';
             const statusText = state.activationStatus === 'unopened' ? '全新未拆封' : (state.activationStatus === 'opened_inactive' ? '拆封未激活' : '已激活使用中');
+            const header = isMaint
+                ? `【星果科技｜維護期間試算明細（僅供參考）】`
+                : (isTest ? `【星果科技｜測試版試算明細（非正式報價）】` : `【星果科技｜線上估價明細】`);
             return [
-                `【星果科技｜測試版試算明細（非正式報價）】`,
+                header,
                 `型號：${state.model}`,
                 `規格：${state.storage}${state.color ? ' / ' + state.color : ''}`,
                 `狀態：${statusText}`,
@@ -1536,8 +1919,8 @@
                 (!isLocked && !isAccessory) ? `電池：${state.conditions.battery.label.replace(/\n/g, ' ')}` : null,
                 !isLocked ? `保固：${state.conditions.warranty.label.replace(/\n/g, ' ')}` : null,
                 !isLocked ? `盒裝：${state.conditions.box.label.replace(/\n/g, ' ')}` : null,
-                `測試試算金額：$${document.getElementById('summary-price').textContent}`,
-                `※ 此為測試版結果，不具正式報價效力`
+                isTest ? `測試試算金額：$${document.getElementById('summary-price').textContent}` : `預估最高收購價：$${document.getElementById('summary-price').textContent}`,
+                isTest ? `※ 此為測試版結果，不具正式報價效力` : `※ 以上報價不含「功能異常、受潮、非原廠零件、帳號鎖」等情形`
             ].filter(Boolean).join('\n');
         }
 
@@ -1581,10 +1964,12 @@
             el.classList.remove('flex');
         }
 
-        // ====== 後台編輯器 ======
+        // ====== 直觀雙欄分頁式後台編輯器 ======
         function openAdminModal() {
+            SITE_MODE_CONFIG = normalizeSiteModeConfig(SITE_MODE_CONFIG);
             adminBackupSnapshot = JSON.parse(JSON.stringify(DEVICE_DATA));
             adminPromoBackupSnapshot = JSON.parse(JSON.stringify(LIMITED_TIME_PROMO_CONFIG));
+            adminSiteModeBackup = JSON.parse(JSON.stringify(SITE_MODE_CONFIG));
             adminDateBackup = PRICE_DATE;
 
             const dateInput = document.getElementById('admin-price-date-input');
@@ -1623,19 +2008,60 @@
         }
 
         function switchAdminTab(tab) {
+            if (tab !== 'system') {
+                adminLastModelTab = tab;
+            }
             adminActiveTab = tab;
             updateAdminTabUI();
             renderAdminCanvas();
         }
 
+        function switchSystemSubTab(subTab) {
+            adminSystemSubTab = subTab;
+            updateSystemSubTabUI();
+            renderAdminCanvas();
+        }
+
+        function updateSystemSubTabUI() {
+            document.querySelectorAll('[data-sys-tab]').forEach(btn => {
+                const isActive = btn.dataset.sysTab === adminSystemSubTab;
+                btn.className = isActive
+                    ? 'px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition bg-primary text-white shadow-sm'
+                    : 'px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition text-slate-600 dark:text-slate-300 hover:text-primary';
+            });
+        }
+
         function updateAdminTabUI() {
+            const isSystemTab = adminActiveTab === 'system';
             document.querySelectorAll('.admin-tab').forEach(btn => {
                 btn.classList.toggle('active', btn.dataset.adminTab === adminActiveTab);
             });
+            // 系統層級設定時隱藏廠牌工具列、左側型號清單與「價格與容量」等分頁列，完全獨立成另一個頁面
+            const toolbar = document.getElementById('admin-brand-toolbar');
+            const sidebar = document.getElementById('admin-sidebar-aside');
+            const mobileBar = document.getElementById('admin-mobile-model-bar');
+            const addBar = document.getElementById('inline-add-model-bar');
+            const subtabsBar = document.getElementById('admin-subtabs-bar');
+            const sysHeaderBar = document.getElementById('admin-system-header-bar');
+            if (toolbar) toolbar.classList.toggle('hidden', isSystemTab);
+            if (sidebar) sidebar.classList.toggle('md:hidden', isSystemTab);
+            if (mobileBar) mobileBar.classList.toggle('hidden', isSystemTab);
+            if (subtabsBar) subtabsBar.classList.toggle('hidden', isSystemTab);
+            if (sysHeaderBar) sysHeaderBar.classList.toggle('hidden', !isSystemTab);
+            if (isSystemTab && addBar) addBar.classList.add('hidden');
+            if (isSystemTab) updateSystemSubTabUI();
+
             const badge = document.getElementById('admin-active-model-badge');
             if (badge) {
-                badge.textContent = adminSelectedModel ? `編輯中：${adminSelectedModel}` : '尚未選擇型號';
+                if (isSystemTab) {
+                    badge.textContent = '全站系統設定（與型號無關）';
+                } else if (adminActiveTab === 'settings') {
+                    badge.textContent = '廠牌鎖定狀態';
+                } else {
+                    badge.textContent = adminSelectedModel ? `編輯中：${adminSelectedModel}` : '尚未選擇型號';
+                }
             }
+            updateAdminHeaderModeBtn();
         }
 
         function renderAdminSidebar() {
@@ -1671,58 +2097,239 @@
             updateAdminTabUI();
         }
 
+        function escapeAttr(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
         function renderAdminCanvas() {
             const brand = document.getElementById('admin-brand-select').value;
             const canvas = document.getElementById('admin-editor-canvas');
             if (!canvas) return;
 
-            if (adminActiveTab === 'settings') {
-                const isDisabled = !!DEVICE_DATA[brand]?.disabled;
-                const disabledText = DEVICE_DATA[brand]?.disabledText || '暫時不收';
-                const disabledColor = DEVICE_DATA[brand]?.disabledColor || 'rose';
-                canvas.innerHTML = `
-                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
-                        <h4 class="font-black text-sm text-slate-900 dark:text-white flex items-center gap-2">
-                            <i class="fa-solid fa-lock text-rose-500"></i> 廠牌鎖定狀態（目前：${brand}）
-                        </h4>
-                        <label class="inline-flex items-center gap-2 text-sm font-bold text-slate-700 dark:text-slate-200 cursor-pointer select-none">
-                            <input type="checkbox" ${isDisabled ? 'checked' : ''} onchange="toggleCurrentBrandDisabled(this.checked)" class="rounded accent-rose-500 w-4 h-4">
-                            <span>鎖定此廠牌（前台顯示標籤且無法點擊估價）</span>
-                        </label>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <div class="sm:col-span-2">
-                                <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">前台標籤文字</label>
-                                <input type="text" value="${disabledText}" oninput="updateCurrentBrandDisabledText(this.value)" placeholder="例如：暫時不收 / 請洽客服" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-bold text-slate-900 dark:text-white">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">標籤顏色</label>
-                                <select onchange="updateCurrentBrandDisabledColor(this.value)" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-bold text-slate-900 dark:text-white">
-                                    <option value="rose" ${disabledColor==='rose'?'selected':''}>紅色</option>
-                                    <option value="amber" ${disabledColor==='amber'?'selected':''}>橘色</option>
-                                    <option value="emerald" ${disabledColor==='emerald'?'selected':''}>綠色</option>
-                                    <option value="sky" ${disabledColor==='sky'?'selected':''}>藍色</option>
-                                    <option value="violet" ${disabledColor==='violet'?'selected':''}>紫色</option>
-                                    <option value="slate" ${disabledColor==='slate'?'selected':''}>灰色</option>
-                                </select>
+            if (adminActiveTab === 'system') {
+                SITE_MODE_CONFIG = normalizeSiteModeConfig(SITE_MODE_CONFIG);
+                const mode = SITE_MODE_CONFIG.mode;
+                const isTestMode = mode === 'test';
+                const isMaintMode = mode === 'maintenance';
+                const modeLabel = isMaintMode ? '維護模式' : (isTestMode ? '測試版' : '正式版');
+                const borderCls = isMaintMode ? 'border-rose-300/80 dark:border-rose-600/60' : (isTestMode ? 'border-amber-300/80 dark:border-amber-600/60' : 'border-emerald-300/80 dark:border-emerald-600/60');
+                const activeProfile = getActiveModeProfile();
+                const fvColor = SITE_MODE_CONFIG.footerVersionColor || (isMaintMode ? 'rose' : (isTestMode ? 'amber' : 'emerald'));
+                const fvPreviewCls = NOTE_COLOR_CLASSES[fvColor] || NOTE_COLOR_CLASSES.emerald;
+                const fvPreviewText = [SITE_MODE_CONFIG.footerVersionLabel, SITE_MODE_CONFIG.footerVersionNumber].filter(Boolean).join(' ').trim();
+
+                if (adminSystemSubTab === 'mode') {
+                    canvas.innerHTML = `
+                        <div class="max-w-4xl mx-auto space-y-4">
+                            <!-- 正式版 / 測試版 / 維護模式 切換與各自獨立說詞、顏色、圖示設定 -->
+                            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border-2 ${borderCls} shadow-sm space-y-5">
+                                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+                                    <div>
+                                        <h4 class="font-black text-base text-slate-900 dark:text-white flex items-center gap-2">
+                                            <i class="fa-solid fa-toggle-on ${isMaintMode ? 'text-rose-500' : (isTestMode ? 'text-amber-500' : 'text-emerald-500')} text-xl"></i> 網站模式與開場大彈窗
+                                        </h4>
+                                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">三種模式的說詞、配色、圖示各自獨立，切換不會互相覆蓋</p>
+                                    </div>
+                                    <button type="button" onclick="applySiteModeUI(false); showSiteModeModal();" class="px-3.5 py-2 rounded-xl ${isMaintMode ? 'bg-rose-500 hover:bg-rose-400 text-white' : (isTestMode ? 'bg-amber-500 hover:bg-amber-400 text-slate-950' : 'bg-primary hover:bg-sky-400 text-white')} text-xs font-black transition shadow-sm flex items-center gap-1.5">
+                                        <i class="fa-regular fa-eye"></i>預覽「${modeLabel}」大彈窗
+                                    </button>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <label class="flex items-center gap-3 p-3.5 rounded-xl border-2 cursor-pointer transition ${mode==='production' ? 'border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/40 shadow-sm' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-emerald-300'}">
+                                        <input type="radio" name="site-mode-radio" value="production" ${mode==='production' ? 'checked' : ''} onchange="SITE_MODE_CONFIG.mode='production'; applySiteModeUI(false); renderAdminCanvas();" class="accent-emerald-500 w-4 h-4">
+                                        <div>
+                                            <div class="text-sm font-black text-slate-900 dark:text-white">正式版</div>
+                                            <div class="text-[11px] text-slate-500 dark:text-slate-400">正常營業報價</div>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-3.5 rounded-xl border-2 cursor-pointer transition ${mode==='test' ? 'border-amber-500 bg-amber-50/80 dark:bg-amber-950/40 shadow-sm' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-amber-300'}">
+                                        <input type="radio" name="site-mode-radio" value="test" ${mode==='test' ? 'checked' : ''} onchange="SITE_MODE_CONFIG.mode='test'; applySiteModeUI(false); renderAdminCanvas();" class="accent-amber-500 w-4 h-4">
+                                        <div>
+                                            <div class="text-sm font-black text-slate-900 dark:text-white">測試版</div>
+                                            <div class="text-[11px] text-slate-500 dark:text-slate-400">內部預覽測試</div>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-3.5 rounded-xl border-2 cursor-pointer transition ${mode==='maintenance' ? 'border-rose-500 bg-rose-50/80 dark:bg-rose-950/40 shadow-sm' : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 hover:border-rose-300'}">
+                                        <input type="radio" name="site-mode-radio" value="maintenance" ${mode==='maintenance' ? 'checked' : ''} onchange="SITE_MODE_CONFIG.mode='maintenance'; applySiteModeUI(false); renderAdminCanvas();" class="accent-rose-500 w-4 h-4">
+                                        <div>
+                                            <div class="text-sm font-black text-slate-900 dark:text-white">維護模式</div>
+                                            <div class="text-[11px] text-slate-500 dark:text-slate-400">更新維護中</div>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+                                    <div class="text-xs font-bold text-slate-700 dark:text-slate-200">
+                                        目前編輯對象：<span class="px-2 py-0.5 rounded-md ${isMaintMode ? 'bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300' : (isTestMode ? 'bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300' : 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300')} font-black">${modeLabel}</span>
+                                    </div>
+                                    <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-100 cursor-pointer select-none">
+                                        <input type="checkbox" ${activeProfile.showPopup ? 'checked' : ''} onchange="getActiveModeProfile().showPopup=this.checked;" class="rounded accent-primary w-4 h-4">
+                                        <span>開啟此模式時自動跳出大彈窗</span>
+                                    </label>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="space-y-3">
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">彈窗配色主題（含背景與按鈕）</label>
+                                            <select onchange="getActiveModeProfile().colorTheme=this.value; applySiteModeUI(false);" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-bold text-slate-900 dark:text-white">
+                                                <option value="sky" ${activeProfile.colorTheme==='sky'?'selected':''}>藍色（推薦正式版）</option>
+                                                <option value="emerald" ${activeProfile.colorTheme==='emerald'?'selected':''}>綠色</option>
+                                                <option value="amber" ${activeProfile.colorTheme==='amber'?'selected':''}>琥珀黃（推薦測試版）</option>
+                                                <option value="rose" ${activeProfile.colorTheme==='rose'?'selected':''}>紅色（推薦維護模式）</option>
+                                                <option value="violet" ${activeProfile.colorTheme==='violet'?'selected':''}>紫色</option>
+                                                <option value="slate" ${activeProfile.colorTheme==='slate'?'selected':''}>深灰</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">彈窗頂部圖示</label>
+                                            <select onchange="getActiveModeProfile().icon=this.value; applySiteModeUI(false);" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-bold text-slate-900 dark:text-white">
+                                                <option value="fa-solid fa-bullhorn" ${activeProfile.icon==='fa-solid fa-bullhorn'?'selected':''}>📢 公告喇叭</option>
+                                                <option value="fa-solid fa-triangle-exclamation" ${activeProfile.icon==='fa-solid fa-triangle-exclamation'?'selected':''}>⚠️ 警告三角</option>
+                                                <option value="fa-solid fa-screwdriver-wrench" ${activeProfile.icon==='fa-solid fa-screwdriver-wrench'?'selected':''}>🛠️ 維護工具</option>
+                                                <option value="fa-solid fa-flask" ${activeProfile.icon==='fa-solid fa-flask'?'selected':''}>🧪 實驗測試</option>
+                                                <option value="fa-solid fa-circle-check" ${activeProfile.icon==='fa-solid fa-circle-check'?'selected':''}>✅ 確認打勾</option>
+                                                <option value="fa-solid fa-shield-halved" ${activeProfile.icon==='fa-solid fa-shield-halved'?'selected':''}>🛡️ 安全盾牌</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">彈窗頂部小標籤文字</label>
+                                            <input type="text" value="${escapeAttr(activeProfile.badgeText)}" oninput="getActiveModeProfile().badgeText=this.value;" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">彈窗確認按鈕文字</label>
+                                            <input type="text" value="${escapeAttr(activeProfile.buttonText)}" oninput="getActiveModeProfile().buttonText=this.value;" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary">
+                                        </div>
+                                    </div>
+                                    <div class="space-y-3">
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">彈窗大標題（可按 Enter 換行）</label>
+                                            <textarea rows="2" oninput="getActiveModeProfile().title=this.value;" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary">${escapeAttr(activeProfile.title)}</textarea>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">彈窗內文說明（可按 Enter 換行）</label>
+                                            <textarea rows="5" oninput="getActiveModeProfile().body=this.value;" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary">${escapeAttr(activeProfile.body)}</textarea>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                ${isTestMode ? `
+                                <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+                                    <label class="block text-xs font-bold text-amber-600 dark:text-amber-400 mb-1">測試版頂部黃色提示條文字</label>
+                                    <input type="text" value="${escapeAttr(SITE_MODE_CONFIG.bannerText)}" oninput="SITE_MODE_CONFIG.bannerText=this.value; applySiteModeUI(false);" class="w-full rounded-xl border border-amber-300 dark:border-amber-700 bg-amber-50/50 dark:bg-slate-800 px-3 py-2 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                </div>` : ''}
+                                ${isMaintMode ? `
+                                <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+                                    <label class="block text-xs font-bold text-rose-600 dark:text-rose-400 mb-1">維護模式頂部紅色提示條文字</label>
+                                    <input type="text" value="${escapeAttr(SITE_MODE_CONFIG.maintenanceBannerText)}" oninput="SITE_MODE_CONFIG.maintenanceBannerText=this.value; applySiteModeUI(false);" class="w-full rounded-xl border border-rose-300 dark:border-rose-700 bg-rose-50/50 dark:bg-slate-800 px-3 py-2 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-rose-500">
+                                </div>` : ''}
                             </div>
                         </div>
-                    </div>
+                    `;
+                    return;
+                }
 
-                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
-                        <h4 class="font-black text-sm text-slate-900 dark:text-white flex items-center gap-2">
-                            <i class="fa-solid fa-key text-amber-500"></i> 更改後台 PIN 密碼
-                        </h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400">密碼儲存於目前瀏覽器（預設為 <strong class="text-slate-700 dark:text-slate-200">2026</strong>）。</p>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <input id="admin-new-pin-input" type="password" minlength="4" maxlength="16" placeholder="輸入新 PIN（至少4碼）"
-                                class="w-48 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white px-3 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-primary">
-                            <button type="button" onclick="updateAdminPin()" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-primary hover:opacity-90 text-white text-xs font-bold transition">
-                                更新密碼
-                            </button>
-                            <button type="button" onclick="resetAdminPin()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-bold transition">
-                                重設預設
-                            </button>
-                            <span id="admin-pin-status" class="text-xs font-bold text-emerald-600 dark:text-emerald-400"></span>
+                if (adminSystemSubTab === 'footer_pin') {
+                    canvas.innerHTML = `
+                        <div class="max-w-4xl mx-auto grid grid-cols-1 gap-4">
+                            <!-- 頁尾 2026 旁 版本標記與顏色設定 -->
+                            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+                                    <div>
+                                        <h4 class="font-black text-base text-slate-900 dark:text-white flex items-center gap-2">
+                                            <i class="fa-solid fa-tag text-primary"></i> 頁尾 2026 版本標記設定
+                                        </h4>
+                                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">在頁尾「© 2026 星果科技」旁邊顯示目前版本狀態、版本號與顏色</p>
+                                    </div>
+                                    <div class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                                        <span>預覽：© 2026 星果科技.</span>
+                                        <span id="admin-footer-ver-preview" class="${SITE_MODE_CONFIG.showFooterVersion && fvPreviewText ? `inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-black leading-tight ${fvPreviewCls}` : 'hidden'}">${escapeAttr(fvPreviewText)}</span>
+                                    </div>
+                                </div>
+                                <label class="inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 cursor-pointer select-none">
+                                    <input type="checkbox" ${SITE_MODE_CONFIG.showFooterVersion ? 'checked' : ''} onchange="SITE_MODE_CONFIG.showFooterVersion=this.checked; applySiteModeUI(false); renderAdminCanvas();" class="rounded accent-sky-500 w-4 h-4">
+                                    <span>啟用頁尾版本標籤</span>
+                                </label>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">版本狀態文字</label>
+                                        <input type="text" value="${escapeAttr(SITE_MODE_CONFIG.footerVersionLabel)}" oninput="SITE_MODE_CONFIG.footerVersionLabel=this.value; applySiteModeUI(false); const p=document.getElementById('admin-footer-ver-preview'); if(p){p.textContent=[SITE_MODE_CONFIG.footerVersionLabel,SITE_MODE_CONFIG.footerVersionNumber].filter(Boolean).join(' ').trim();}" placeholder="例如：正式版 / 測試版" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-bold text-slate-900 dark:text-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">版本號</label>
+                                        <input type="text" value="${escapeAttr(SITE_MODE_CONFIG.footerVersionNumber)}" oninput="SITE_MODE_CONFIG.footerVersionNumber=this.value; applySiteModeUI(false); const p=document.getElementById('admin-footer-ver-preview'); if(p){p.textContent=[SITE_MODE_CONFIG.footerVersionLabel,SITE_MODE_CONFIG.footerVersionNumber].filter(Boolean).join(' ').trim();}" placeholder="例如：v1.0.0 / Beta 2" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-bold text-slate-900 dark:text-white">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">標籤顏色</label>
+                                        <select onchange="SITE_MODE_CONFIG.footerVersionColor=this.value; applySiteModeUI(false); renderAdminCanvas();" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-bold text-slate-900 dark:text-white">
+                                            <option value="emerald" ${fvColor==='emerald'?'selected':''}>綠色（推薦正式版）</option>
+                                            <option value="sky" ${fvColor==='sky'?'selected':''}>藍色</option>
+                                            <option value="amber" ${fvColor==='amber'?'selected':''}>橘黃色（推薦測試版）</option>
+                                            <option value="rose" ${fvColor==='rose'?'selected':''}>紅色（推薦維護模式）</option>
+                                            <option value="violet" ${fvColor==='violet'?'selected':''}>紫色</option>
+                                            <option value="slate" ${fvColor==='slate'?'selected':''}>灰色</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 更改後台 PIN 密碼 -->
+                            <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                                <div class="pb-3 border-b border-slate-100 dark:border-slate-800">
+                                    <h4 class="font-black text-base text-slate-900 dark:text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-key text-amber-500"></i> 更改後台 PIN 密碼
+                                    </h4>
+                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">密碼儲存於目前瀏覽器（預設為 <strong class="text-slate-700 dark:text-slate-200">2026</strong>）</p>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2.5">
+                                    <input id="admin-new-pin-input" type="password" minlength="4" maxlength="16" placeholder="輸入新 PIN（至少4碼）"
+                                        class="w-52 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white px-3.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-primary">
+                                    <button type="button" onclick="updateAdminPin()" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-primary hover:opacity-90 text-white text-xs font-bold transition shadow-sm">
+                                        更新密碼
+                                    </button>
+                                    <button type="button" onclick="resetAdminPin()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-bold transition">
+                                        重設預設
+                                    </button>
+                                    <span id="admin-pin-status" class="text-xs font-bold text-emerald-600 dark:text-emerald-400"></span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // data 子分頁：資料管理
+                canvas.innerHTML = `
+                    <div class="max-w-4xl mx-auto">
+                        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-5">
+                            <div class="pb-3 border-b border-slate-100 dark:border-slate-800">
+                                <h4 class="font-black text-base text-slate-900 dark:text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-database text-primary"></i> 資料匯入與自動儲存匯出（data.json）
+                                </h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">按下「自動儲存並匯出 data.json」後，系統會先統計您本次做的所有修改內容供您確認，確認後自動套用儲存並下載最新檔案。</p>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <button type="button" onclick="openExportConfirmModal()" class="p-5 rounded-2xl bg-sky-50 dark:bg-sky-950/40 hover:bg-sky-100 dark:hover:bg-sky-900/50 border-2 border-sky-200 dark:border-sky-800 text-left transition group">
+                                    <div class="w-11 h-11 rounded-xl bg-primary text-white flex items-center justify-center text-lg shadow mb-3 group-hover:scale-105 transition">
+                                        <i class="fa-solid fa-file-export"></i>
+                                    </div>
+                                    <div class="font-black text-sm text-slate-900 dark:text-white">自動儲存並匯出 data.json</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">自動比對本次變更摘要 → 確認無誤後儲存並下載</div>
+                                </button>
+                                <label class="cursor-pointer p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 text-left transition group">
+                                    <div class="w-11 h-11 rounded-xl bg-slate-700 dark:bg-slate-600 text-white flex items-center justify-center text-lg shadow mb-3 group-hover:scale-105 transition">
+                                        <i class="fa-solid fa-file-import"></i>
+                                    </div>
+                                    <div class="font-black text-sm text-slate-900 dark:text-white">匯入 data.json</div>
+                                    <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">從電腦選擇現有的 data.json 檔案還原或更新報價</div>
+                                    <input type="file" accept=".json" onchange="importJsonFile(event)" class="hidden">
+                                </label>
+                            </div>
                         </div>
                     </div>
                 `;
@@ -1750,15 +2357,15 @@
                         <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-2.5">
                             <div class="flex flex-wrap items-center gap-2.5">
                                 <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-black text-slate-900 dark:text-white min-w-[72px] text-center">${sp}</span>
-                                <div class="flex items-center gap-1 bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600">
+                                <div class="flex items-center gap-1 bg-white dark:bg-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600" title="已激活基礎收購價">
                                     <span class="text-xs font-bold text-slate-400">基礎$</span>
                                     <input type="number" value="${price}" onchange="DEVICE_DATA['${brand}'].models['${modelName}'].prices['${sp}']=parseInt(this.value)||0" class="w-20 text-sm font-black text-primary bg-transparent text-right focus:outline-none">
                                 </div>
-                                <div class="flex items-center gap-1 bg-rose-50/70 dark:bg-rose-950/40 px-2.5 py-1.5 rounded-lg border border-rose-200 dark:border-rose-800/70">
+                                <div class="flex items-center gap-1 bg-rose-50/70 dark:bg-rose-950/40 px-2.5 py-1.5 rounded-lg border border-rose-200 dark:border-rose-800/70" title="限時活動加碼金額">
                                     <span class="text-xs font-bold text-rose-500"><i class="fa-solid fa-fire mr-0.5"></i>+$</span>
                                     <input type="number" min="0" placeholder="加碼" value="${bonusVal}" oninput="setCapacityBonus('${modelName}','${sp}',this.value)" class="w-16 text-xs font-black text-rose-600 dark:text-rose-400 bg-transparent text-right focus:outline-none">
                                 </div>
-                                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs font-bold cursor-pointer select-none ${isCapDisabled ? 'text-rose-500 border-rose-300 dark:border-rose-700' : 'text-slate-600 dark:text-slate-300'}">
+                                <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs font-bold cursor-pointer select-none ${isCapDisabled ? 'text-rose-500 border-rose-300 dark:border-rose-700' : 'text-slate-600 dark:text-slate-300'}" title="勾選後前台將鎖定此容量禁止點擊">
                                     <input type="checkbox" ${isCapDisabled ? 'checked' : ''} onchange="setCapacityDisabled('${brand}','${modelName}','${sp}',this.checked)" class="rounded accent-rose-500 w-3.5 h-3.5">
                                     <span><i class="fa-solid fa-lock text-[10px] mr-0.5"></i>鎖定</span>
                                 </label>
@@ -1834,7 +2441,7 @@
                                         <span class="text-xs font-bold whitespace-nowrap">${titleText}$</span>
                                         <input type="number" min="0" placeholder="留空沿用基礎價" value="${customVal}" onchange="setCapacityStatusPrice('${brand}','${modelName}','${sp}','${fieldKey}',this.value)" class="w-28 text-sm font-black bg-transparent text-right focus:outline-none">
                                     </div>
-                                    <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs font-bold cursor-pointer select-none ${isStatusDisabled ? 'text-rose-500 border-rose-300 dark:border-rose-700' : 'text-slate-600 dark:text-slate-300'}">
+                                    <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 text-xs font-bold cursor-pointer select-none ${isStatusDisabled ? 'text-rose-500 border-rose-300 dark:border-rose-700' : 'text-slate-600 dark:text-slate-300'}" title="勾選後前台選到此狀態與容量時將不顯示價格">
                                         <input type="checkbox" ${isStatusDisabled ? 'checked' : ''} onchange="setCapacityStatusDisabled('${brand}','${modelName}','${sp}','${disabledKey}',this.checked)" class="rounded accent-rose-500 w-3.5 h-3.5">
                                         <span><i class="fa-solid fa-lock text-[10px] mr-0.5"></i>鎖定</span>
                                     </label>
@@ -2228,6 +2835,7 @@
         function saveAndCloseAdmin() {
             const d = document.getElementById('price-date-display');
             if (d) d.textContent = PRICE_DATE;
+            applySiteModeUI(false);
             if (state.brand && DEVICE_DATA[state.brand]?.disabled) {
                 state.brand = "";
                 state.model = "";
@@ -2248,6 +2856,10 @@
             if (adminPromoBackupSnapshot) {
                 LIMITED_TIME_PROMO_CONFIG.enabled = adminPromoBackupSnapshot.enabled;
                 LIMITED_TIME_PROMO_CONFIG.bonuses = adminPromoBackupSnapshot.bonuses || {};
+            }
+            if (adminSiteModeBackup) {
+                SITE_MODE_CONFIG = adminSiteModeBackup;
+                applySiteModeUI(false);
             }
             if (adminDateBackup) {
                 PRICE_DATE = adminDateBackup;
@@ -2270,8 +2882,120 @@
             }
         }
 
+        function collectAdminChangesSummary() {
+            const changes = [];
+            if (adminDateBackup !== PRICE_DATE) {
+                changes.push(`📅 報價更新日期：「${adminDateBackup}」 → 「${PRICE_DATE}」`);
+            }
+            if (adminSiteModeBackup) {
+                const modeNames = { production: '正式版', test: '測試版', maintenance: '維護模式' };
+                if (adminSiteModeBackup.mode !== SITE_MODE_CONFIG.mode) {
+                    changes.push(`🔀 網站模式：「${modeNames[adminSiteModeBackup.mode] || adminSiteModeBackup.mode}」 → 「${modeNames[SITE_MODE_CONFIG.mode] || SITE_MODE_CONFIG.mode}」`);
+                }
+                if (
+                    adminSiteModeBackup.showFooterVersion !== SITE_MODE_CONFIG.showFooterVersion ||
+                    adminSiteModeBackup.footerVersionLabel !== SITE_MODE_CONFIG.footerVersionLabel ||
+                    adminSiteModeBackup.footerVersionNumber !== SITE_MODE_CONFIG.footerVersionNumber ||
+                    adminSiteModeBackup.footerVersionColor !== SITE_MODE_CONFIG.footerVersionColor
+                ) {
+                    changes.push(`🏷️ 頁尾 2026 版本標記設定已更新`);
+                }
+                if (JSON.stringify(adminSiteModeBackup.profiles) !== JSON.stringify(SITE_MODE_CONFIG.profiles)) {
+                    changes.push(`💬 網站大彈窗說詞／圖示／顏色設定已更新`);
+                }
+                if (
+                    adminSiteModeBackup.bannerText !== SITE_MODE_CONFIG.bannerText ||
+                    adminSiteModeBackup.maintenanceBannerText !== SITE_MODE_CONFIG.maintenanceBannerText
+                ) {
+                    changes.push(`📢 頂部狀態提示細條文字已更新`);
+                }
+            }
+            if (adminPromoBackupSnapshot && JSON.stringify(adminPromoBackupSnapshot) !== JSON.stringify(LIMITED_TIME_PROMO_CONFIG)) {
+                changes.push(`🔥 限時加碼金額設定已更新`);
+            }
+            if (adminBackupSnapshot) {
+                const allBrands = new Set([...Object.keys(adminBackupSnapshot), ...Object.keys(DEVICE_DATA)]);
+                allBrands.forEach(brand => {
+                    const oldB = adminBackupSnapshot[brand];
+                    const newB = DEVICE_DATA[brand];
+                    if (!oldB && newB) {
+                        changes.push(`➕ 新增廠牌分類：${brand}`);
+                        return;
+                    }
+                    if (oldB && !newB) {
+                        changes.push(`➖ 刪除廠牌分類：${brand}`);
+                        return;
+                    }
+                    if (!!oldB.disabled !== !!newB.disabled || oldB.disabledText !== newB.disabledText || oldB.disabledColor !== newB.disabledColor) {
+                        changes.push(`🔒 「${brand}」廠牌鎖定狀態／標籤已更新`);
+                    }
+                    const oldModels = oldB.models || {};
+                    const newModels = newB.models || {};
+                    const allModels = new Set([...Object.keys(oldModels), ...Object.keys(newModels)]);
+                    allModels.forEach(m => {
+                        const oldM = oldModels[m];
+                        const newM = newModels[m];
+                        if (!oldM && newM) {
+                            changes.push(`➕ 新增型號：${brand} - ${m}`);
+                        } else if (oldM && !newM) {
+                            changes.push(`➖ 刪除型號：${brand} - ${m}`);
+                        } else if (JSON.stringify(oldM) !== JSON.stringify(newM)) {
+                            const parts = [];
+                            if (JSON.stringify(oldM.prices) !== JSON.stringify(newM.prices)) parts.push('基礎價格/容量');
+                            if (JSON.stringify(oldM.priceNotes) !== JSON.stringify(newM.priceNotes) || JSON.stringify(oldM.priceDisabled) !== JSON.stringify(newM.priceDisabled)) parts.push('容量備註/鎖定');
+                            if (JSON.stringify(oldM.unopenedPrices) !== JSON.stringify(newM.unopenedPrices) || JSON.stringify(oldM.openedInactivePrices) !== JSON.stringify(newM.openedInactivePrices)) parts.push('未拆/未激活價');
+                            if (JSON.stringify(oldM.colors) !== JSON.stringify(newM.colors)) parts.push('機身顏色');
+                            if (JSON.stringify(oldM.conditionOptions) !== JSON.stringify(newM.conditionOptions)) parts.push('機況加扣款');
+                            changes.push(`✏️ 修改型號「${m}」：${parts.length ? parts.join('、') : '其他設定'}`);
+                        }
+                    });
+                });
+            }
+            return changes;
+        }
+
+        function openExportConfirmModal() {
+            const listEl = document.getElementById('export-change-summary-list');
+            if (!listEl) return;
+            const changes = collectAdminChangesSummary();
+            if (changes.length === 0) {
+                listEl.innerHTML = `<div class="text-center py-4 text-slate-400">目前尚未偵測到任何修改，仍可直接匯出目前的 data.json。</div>`;
+            } else {
+                listEl.innerHTML = changes.map(c => `<div class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">${escapeAttr(c)}</div>`).join('');
+            }
+            openModal('export-confirm-modal');
+        }
+
+        function confirmSaveAndExportDataJson() {
+            const d = document.getElementById('price-date-display');
+            if (d) d.textContent = PRICE_DATE;
+            applySiteModeUI(false);
+            if (state.brand && DEVICE_DATA[state.brand]?.disabled) {
+                state.brand = "";
+                state.model = "";
+                state.storage = "";
+                state.color = "";
+                document.getElementById('model-section').classList.add('hidden');
+                document.getElementById('storage-section').classList.add('hidden');
+                document.getElementById('color-section').classList.add('hidden');
+            }
+            renderBrands();
+            if (state.brand && state.model) onModelChange();
+            else renderFrontendConditions();
+            updateSummary();
+
+            adminBackupSnapshot = JSON.parse(JSON.stringify(DEVICE_DATA));
+            adminPromoBackupSnapshot = JSON.parse(JSON.stringify(LIMITED_TIME_PROMO_CONFIG));
+            adminSiteModeBackup = JSON.parse(JSON.stringify(SITE_MODE_CONFIG));
+            adminDateBackup = PRICE_DATE;
+
+            downloadDataJson();
+            closeModal('export-confirm-modal');
+        }
+
         function downloadDataJson() {
-            const payload = { PRICE_DATE, DEVICE_DATA, LIMITED_TIME_PROMO_CONFIG };
+            SITE_MODE_CONFIG = normalizeSiteModeConfig(SITE_MODE_CONFIG);
+            const payload = { PRICE_DATE, SITE_MODE_CONFIG, DEVICE_DATA, LIMITED_TIME_PROMO_CONFIG };
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
             const a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
@@ -2297,6 +3021,10 @@
                     if (data.LIMITED_TIME_PROMO_CONFIG) {
                         LIMITED_TIME_PROMO_CONFIG.enabled = !!data.LIMITED_TIME_PROMO_CONFIG.enabled;
                         LIMITED_TIME_PROMO_CONFIG.bonuses = data.LIMITED_TIME_PROMO_CONFIG.bonuses || {};
+                    }
+                    if (data.SITE_MODE_CONFIG) {
+                        SITE_MODE_CONFIG = normalizeSiteModeConfig(data.SITE_MODE_CONFIG);
+                        applySiteModeUI(false);
                     }
                     onAdminBrandChange(true);
                     renderBrands();
@@ -2378,6 +3106,7 @@
                 if (savedTheme === '1') applyTheme(true);
             } catch (err) {}
             await loadExternalData();
+            applySiteModeUI(true);
             renderBrands();
             renderFrontendConditions();
             updateSummary();
